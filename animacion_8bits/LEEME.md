@@ -46,3 +46,15 @@ es más fuerte cuanto más rápido llega la pelota y cada planeta suena en un la
 distinto del estéreo. Al final se muestran los resultados, la explicación y
 la pregunta para comentar. Planetas: MERCURIO, VENUS, TIERRA, LUNA, MARTE,
 JUPITER, SATURNO, URANO, NEPTUNO, PLUTON y SOL.
+
+## Superación: "¿Quién aguanta más?"
+```bash
+python superacion_8bits.py --salida quien_aguanta_mas
+python personajes.py          # hoja con los diseños de los personajes
+```
+ENOJO, DISCIPLINA, MOTIVACIÓN y EGO empujan contra una bola de demolición
+(los personajes están en `personajes.py`). Enojo se agota, Ego pierde la
+corona y Motivación se apaga. Disciplina avanza paso a paso, al ritmo de la
+música, hasta romper la cadena. Termina con la frase "La motivación te hace
+empezar. La disciplina te hace llegar." y la pregunta "¿Con cuál te
+identificas?". Dura 33 s, a 1080x1920, con audio estéreo sincronizado.
