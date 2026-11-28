@@ -34,3 +34,15 @@ con la acción: redoble de tambores y cuenta regresiva en la salida, música de
 carrera que sube de intensidad en el tramo final, un sonido en cada salto de
 valla, un golpe en la caída, el público de fondo y una fanfarria para el ganador.
 Con cada semilla cambian el desarrollo de la carrera y quién se cae.
+
+## Ciencia: "¿En qué planeta cae más rápido?"
+```bash
+python caida_planetas.py                                     # Tierra, Luna, Júpiter, Marte
+python caida_planetas.py --planetas SOL,PLUTON,SATURNO,VENUS --altura 100
+```
+La misma pelota cae desde la misma altura en 4 mundos, con física real y en
+tiempo real: t = √(2h/g). El silbido sube de tono con la velocidad, el golpe
+es más fuerte cuanto más rápido llega la pelota y cada planeta suena en un lado
+distinto del estéreo. Al final se muestran los resultados, la explicación y
+la pregunta para comentar. Planetas: MERCURIO, VENUS, TIERRA, LUNA, MARTE,
+JUPITER, SATURNO, URANO, NEPTUNO, PLUTON y SOL.
