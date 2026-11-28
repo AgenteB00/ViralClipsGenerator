@@ -58,3 +58,12 @@ corona y Motivación se apaga. Disciplina avanza paso a paso, al ritmo de la
 música, hasta romper la cadena. Termina con la frase "La motivación te hace
 empezar. La disciplina te hace llegar." y la pregunta "¿Con cuál te
 identificas?". Dura 33 s, a 1080x1920, con audio estéreo sincronizado.
+
+### Versión 2 (más ritmo)
+```bash
+python superacion_v2.py --salida quien_aguanta_mas_v2
+```
+Tiene acción desde el primer segundo y un gancho a los 3 s: Ego cae primero.
+Alterna la vista 2x2 con primeros planos, muestra la energía en porcentaje y
+añade bocadillos con una "voz" 8 bits para cada personaje. Enojo agrieta la
+bola a puñetazos y Motivación se despide con un "MAÑANA SIGO...".
