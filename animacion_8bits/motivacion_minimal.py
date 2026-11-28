@@ -48,6 +48,43 @@ def escenas(dias):
     ]
 
 
+def hablado(dias):
+    """Lo que dice la voz en cada escena (mismo orden que escenas())."""
+    return ["Para un segundo.",
+            f"Quedan {dias} días para que termine el año.",
+            "¿Qué hiciste distinto este año?",
+            "Siempre dices: mañana empiezo.",
+            "Pero mañana nunca llega.",
+            "No necesitas motivación.",
+            "Necesitas empezar. ¡Hoy!",
+            "Un paso. Todos los días.",
+            "Guárdalo para cuando lo necesites."]
+
+
+# Voz: grave, firme y cercana (compresion + presencia + un poco mas grave)
+FILTRO_VOZ = ("asetrate=22050*0.96,aresample=44100,atempo=1.0417,"
+              "highpass=f=90,equalizer=f=300:t=q:w=1:g=-2,"
+              "equalizer=f=4000:t=q:w=1:g=3,"
+              "acompressor=threshold=-22dB:ratio=4:attack=4:release=90,"
+              "loudnorm=I=-16:TP=-2")
+
+
+def sintetizar(modelo, texto, carpeta, i, ritmo=1.0):
+    """Genera la frase con Piper y la procesa; devuelve muestras a 44.1 kHz."""
+    crudo = os.path.join(carpeta, f"voz_{i}_crudo.wav")
+    listo = os.path.join(carpeta, f"voz_{i}.wav")
+    subprocess.run(["python3", "-m", "piper", "-m", modelo, "-f", crudo,
+                    "--length-scale", str(ritmo)], input=texto.encode(),
+                   check=True, capture_output=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", crudo, "-af",
+                    FILTRO_VOZ + ",silenceremove=start_periods=1:"
+                    "start_threshold=-45dB", "-ac", "1", "-ar", str(SR), listo],
+                   check=True)
+    with wave.open(listo) as w:
+        datos = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    return datos.astype(float) / 32768
+
+
 def tiempos_palabras(esc):
     """Fotograma en que aparece cada palabra de cada escena."""
     out = []
@@ -57,11 +94,44 @@ def tiempos_palabras(esc):
 
 
 class Video:
-    def __init__(self, dias):
+    def __init__(self, dias, voz=None, ritmo=1.0):
         self.dias = dias
         self.esc = escenas(dias)
         self.pal = tiempos_palabras(self.esc)
+        self.voz = []                          # (fotograma, muestras)
+        if voz:
+            self.preparar_voz(voz, ritmo)
         self.fin = self.esc[-1][0] + self.esc[-1][1]
+        ini6 = self.esc[6][0]
+        self.t_hoy = self.pal[6][-1] - ini6    # momento de "HOY" en la escena
+
+    def preparar_voz(self, modelo, ritmo):
+        """Ajusta la duracion de cada escena a la voz y reparte las palabras."""
+        carpeta = tempfile.mkdtemp()
+        nuevas, palabras, t = [], [], 0
+        for i, ((_, dur, txt, ic), frase) in enumerate(zip(self.esc, hablado(self.dias))):
+            muestras = sintetizar(modelo, frase, carpeta, i, ritmo)
+            n_voz = int(math.ceil(len(muestras) / SR * FPS))
+            inicio_voz = t + 6
+            dur = max(dur if i not in (0, 8) else 0, n_voz + 30)
+            if ic == "subida":
+                dur = max(dur, 135)
+            if ic == "calendario":
+                dur = max(dur, 95)
+            nuevas.append((t, dur, txt, ic))
+            self.voz.append((inicio_voz, muestras))
+            # repartir las palabras segun su longitud (y las pausas)
+            ps = txt.split()
+            pesos = [len(p.strip("¿?«».,:")) + 2 + (4 if p[-1] in ".,:?»" else 0)
+                     for p in ps]
+            acum, total = 0, sum(pesos)
+            tiempos = []
+            for peso in pesos:
+                tiempos.append(inicio_voz + int(n_voz * .92 * acum / total))
+                acum += peso
+            palabras.append(tiempos)
+            t += dur
+        self.esc, self.pal = nuevas, palabras
 
     # -------------------------------------------------------- utilidades
     @staticmethod
@@ -271,12 +341,12 @@ class Video:
         return x0, y0, paso_w, paso_h
 
     def ic_escalera(self, ctx, cx, cy, t, a):
-        lit = 1 if t >= 46 else 0
+        lit = 1 if t >= self.t_hoy else 0
         x0, y0, pw, ph = self._escalera(ctx, cx, cy, a * .9, lit)
         self.persona(ctx, x0 - 20, y0, .85, a)
         self._estrella(ctx, x0 + 7 * pw - 40, y0 - 8 * ph - 40, 50, a * .4)
-        if 46 <= t < 54:                                 # destello en "HOY"
-            ctx.set_source_rgba(1, .9, .5, (54 - t) / 8 * .35)
+        if self.t_hoy <= t < self.t_hoy + 8:             # destello en "HOY"
+            ctx.set_source_rgba(1, .9, .5, (self.t_hoy + 8 - t) / 8 * .35)
             ctx.paint()
 
     def ic_subida(self, ctx, cx, cy, t, a):
@@ -434,6 +504,16 @@ class Video:
         est = np.stack([L, R], axis=1)
         est = np.tanh(est * 1.1)
         est = est / np.max(np.abs(est)) * .8
+        if self.voz:
+            pista = np.zeros(n)
+            for f, m in self.voz:
+                i = int(f / FPS * SR)
+                pista[i:i + len(m)] += m[:n - i]
+            env = np.convolve(np.abs(pista), np.ones(4410) / 4410, mode="same")
+            agacha = 1 - .6 * np.clip(env / (env.max() * .25 + 1e-9), 0, 1)
+            est = est * agacha[:, None] * .55
+            est += pista[:, None] * .95
+            est = est / max(1.0, np.max(np.abs(est)) / .9)
         est = est[:int(self.fin / FPS * SR)]
         with wave.open(ruta, "wb") as w:
             w.setnchannels(2)
@@ -449,8 +529,11 @@ def main():
     p.add_argument("--dias", type=int, default=dias_def)
     p.add_argument("--salida", default="empieza_hoy")
     p.add_argument("--fotograma", type=int)
+    p.add_argument("--voz", help="modelo de voz de Piper (.onnx) para narrar")
+    p.add_argument("--ritmo", type=float, default=1.0,
+                   help="velocidad de la voz (>1 mas lenta)")
     a = p.parse_args()
-    v = Video(a.dias)
+    v = Video(a.dias, a.voz, a.ritmo)
     sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(sup)
     salida = os.path.abspath(a.salida)

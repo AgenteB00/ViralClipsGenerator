@@ -79,3 +79,17 @@ cuesta. Pereza se duerme y su camión también. A Orgullo se le rompen el brazo
 y la pierna (en rayos X de dibujos animados, sin sangre). Ansiedad respira y
 se transforma en CALMA, y Esperanza crece. El final queda abierto:
 "¿QUIÉN GANA? COMENTA 1 o 2".
+
+## Motivación minimalista "Empieza hoy" (tipografía animada)
+```bash
+python motivacion_minimal.py                        # sin voz (texto + música)
+# Con voz femenina en español (Piper, voz libre):
+curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/es_MX-claude-high.onnx
+curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/es_MX-claude-high.onnx.json
+python motivacion_minimal.py --voz es_MX-claude-high.onnx --ritmo 1.08 --salida empieza_hoy_voz
+```
+Texto que aparece palabra por palabra sobre fondo negro, con iconos blancos:
+calendario, escalera, batería... Cada escena dura lo que la voz tarda en
+decir su frase, y la música baja cuando habla. Los días que faltan para fin de
+año se calculan solos (o se fijan con `--dias`). `--ritmo` cambia la
+velocidad de la voz: más de 1 la hace más lenta.
