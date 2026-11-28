@@ -1,2 +1,3 @@
 pyxel>=2.0
 numpy
+pycairo

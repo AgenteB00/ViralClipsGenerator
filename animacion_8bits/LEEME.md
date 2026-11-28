@@ -67,3 +67,15 @@ Tiene acción desde el primer segundo y un gancho a los 3 s: Ego cae primero.
 Alterna la vista 2x2 con primeros planos, muestra la energía en porcentaje y
 añade bocadillos con una "voz" 8 bits para cada personaje. Enojo agrieta la
 bola a puñetazos y Motivación se despide con un "MAÑANA SIGO...".
+
+## "Cuesta arriba" (estilo liso, no 8 bits)
+```bash
+pip install pycairo
+python cuesta_arriba.py                  # video completo (31 s, 1080x1920)
+python cuesta_arriba.py --fotograma 300  # solo un fotograma, para revisar
+```
+PEREZA, ORGULLO, ANSIEDAD y ESPERANZA empujan camiones que bajan por una
+cuesta. Pereza se duerme y su camión también. A Orgullo se le rompen el brazo
+y la pierna (en rayos X de dibujos animados, sin sangre). Ansiedad respira y
+se transforma en CALMA, y Esperanza crece. El final queda abierto:
+"¿QUIÉN GANA? COMENTA 1 o 2".
