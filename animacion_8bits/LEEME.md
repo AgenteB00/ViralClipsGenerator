@@ -22,3 +22,15 @@ En un servidor sin pantalla: `xvfb-run -a python animacion_8bits.py`
 - **Escena**: modifica `draw()` (lo que se dibuja) y `update()` (la lógica).
 - **Editor visual**: `pyxel edit mis_recursos.pyxres` abre el editor
   integrado de sprites, mapas y música.
+
+## Carrera "¿Cuál ganará?" (con música y efectos)
+```bash
+python carrera_8bits.py                  # ganador al azar
+python carrera_8bits.py --ganador 2      # tú eliges quién gana
+python carrera_8bits.py --semilla 42     # repite exactamente la misma carrera
+```
+Vídeo de 24,5 s (1080x1920) con audio chiptune sintetizado y sincronizado
+con la acción: redoble de tambores y cuenta regresiva en la salida, música de
+carrera que sube de intensidad en el tramo final, un sonido en cada salto de
+valla, un golpe en la caída, el público de fondo y una fanfarria para el ganador.
+Con cada semilla cambian el desarrollo de la carrera y quién se cae.
