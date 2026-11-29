@@ -93,3 +93,17 @@ calendario, escalera, batería... Cada escena dura lo que la voz tarda en
 decir su frase, y la música baja cuando habla. Los días que faltan para fin de
 año se calculan solos (o se fijan con `--dias`). `--ritmo` cambia la
 velocidad de la voz: más de 1 la hace más lenta.
+
+## "¿Quién aguanta más?" Ep. 2: La inundación
+```bash
+python inundacion.py                  # video completo (32 s, 1080x1920)
+python inundacion.py --disenos        # hoja con los personajes atléticos
+python inundacion.py --fotograma 330  # revisar un fotograma
+```
+Los 4 personajes, rediseñados con físico atlético, quedan encerrados en
+tanques que se llenan de agua. Cada uno tiene un poder: Súper velocidad,
+Aura de oro, Puño de fuego y Respiración zen / Golpe preciso. Hay huesos
+rotos en rayos X de dibujos animados, campana de K.O., y la música suena
+apagada mientras están bajo el agua. Gana Disciplina. Los personajes se
+dibujan con un esqueleto animado a baja resolución y se amplían x4, así
+que tienen aspecto pixel pero se mueven con fluidez.
