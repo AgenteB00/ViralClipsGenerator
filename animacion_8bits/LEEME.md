@@ -135,3 +135,17 @@ huesos romperse en rayos X (costillas, pierna, mandíbula y antebrazo); los
 personajes siguen peleando con vendas y cojeando. Termina con un choque de
 rayos, una explosión de vapor y un ¿DOBLE K.O.?: final abierto para que
 comenten. La cámara sigue la acción y hace zoom en los golpes.
+
+## "AGUA vs FUEGO 2: La revancha": pelea de stickman fluida (29 s)
+```bash
+python revancha.py                    # video completo
+python revancha.py --tira 100 140     # tira con esos fotogramas seguidos, para revisar la fluidez
+```
+Motor de animación nuevo, inspirado en las peleas de stickman "fotograma a fotograma":
+- golpes de 2–4 fotogramas (anticipación, impacto y recuperación) con suavizado de salida
+- estelas curvas en manos y pies, imágenes fantasma en los desplazamientos
+  rápidos y volteretas con todo el cuerpo girando
+- el golpeado sale despedido en parábola con giro, rebota, se arrastra y se levanta
+- en cada golpe la acción se congela un instante (hit-stop), con destello,
+  onda de choque, chispas, polvo y temblor; cámara que sigue con inercia y zoom
+- huesos rotos en flash de rayos X (costillas y antebrazo)
