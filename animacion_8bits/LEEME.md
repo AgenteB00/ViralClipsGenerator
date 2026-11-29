@@ -122,3 +122,16 @@ python volcan.py --fotograma 400     # revisar un fotograma
 - **Detalle:** lienzo de 360x640 (x3) y músculos sombreados.
 - **Sonido:** el programa simula primero todo el vídeo y coloca cada sonido
   (rebotes, golpes, roturas, caídas) en el fotograma exacto en que ocurre.
+
+## "AGUA vs FUEGO": pelea 1 contra 1 (57 s)
+```bash
+python pelea.py                     # video completo
+python pelea.py --fotograma 260     # revisar un fotograma
+```
+Pelea estilo videojuego con barras de vida, cuenta atrás, ROUND 1 y ¡PELEA!,
+combos y golpes especiales: látigo de agua, bola de fuego, ola gigante, fuego
+total y puño de hielo. En cada golpe fuerte la acción se congela y se ven los
+huesos romperse en rayos X (costillas, pierna, mandíbula y antebrazo); los
+personajes siguen peleando con vendas y cojeando. Termina con un choque de
+rayos, una explosión de vapor y un ¿DOBLE K.O.?: final abierto para que
+comenten. La cámara sigue la acción y hace zoom en los golpes.

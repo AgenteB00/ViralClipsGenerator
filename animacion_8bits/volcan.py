@@ -360,7 +360,7 @@ class Ragdoll:
         self.largo = {(a, b): math.dist(self.p[a], self.p[b]) for a, b in self.HUESOS}
         self.golpes = []
 
-    def paso(self, f, suelo):
+    def paso(self, f, suelo, limites=(PLAT_X0 + 2, PLAT_X1 - 2)):
         for k in self.p:
             x, y = self.p[k]
             px, py = self.prev[k]
@@ -385,7 +385,7 @@ class Ragdoll:
                         self.golpes.append((f, min(1, vy / 6)))
                     pt[1] = lim
                     self.prev[k][0] = pt[0] - (pt[0] - self.prev[k][0]) * .6   # friccion
-                pt[0] = min(PLAT_X1 - 2, max(PLAT_X0 + 2, pt[0]))
+                pt[0] = min(limites[1], max(limites[0], pt[0]))
 
     def J(self):
         g = self.p
