@@ -107,3 +107,18 @@ rotos en rayos X de dibujos animados, campana de K.O., y la música suena
 apagada mientras están bajo el agua. Gana Disciplina. Los personajes se
 dibujan con un esqueleto animado a baja resolución y se amplían x4, así
 que tienen aspecto pixel pero se mueven con fluidez.
+
+## "¿Quién aguanta más?" Ep. 3: El volcán (60 s, motor de físicas)
+```bash
+python volcan.py                     # video completo (1 minuto)
+python volcan.py --fotograma 400     # revisar un fotograma
+```
+- **Físicas:** las rocas tienen gravedad, rebotan, giran, se rompen en
+  fragmentos, se hunden en la lava y se desmoronan. En cada K.O. el cuerpo cae
+  como un muñeco de trapo (Verlet con restricciones). La capa de Ego y la cinta
+  de Disciplina son tela simulada.
+- **Fluidez:** biblioteca de poses y fotogramas clave interpolados con
+  suavizado, respiración y apoyo automático de los pies.
+- **Detalle:** lienzo de 360x640 (x3) y músculos sombreados.
+- **Sonido:** el programa simula primero todo el vídeo y coloca cada sonido
+  (rebotes, golpes, roturas, caídas) en el fotograma exacto en que ocurre.
