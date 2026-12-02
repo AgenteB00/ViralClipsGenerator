@@ -15,3 +15,10 @@ usar la aplicación. Python se utiliza solo durante la compilación remota.
 La primera vez que analices un video, Whisper descargará su modelo de voz.
 La puntuación de interés es heurística, no garantiza viralidad. Usa solo videos
 que tengas derecho a descargar y reutilizar. La compilación requiere prueba real.
+
+ESTILO "MARCO NEGRO CON TÍTULOS (ESTILO TIKTOK)"
+En Configuración > Estilo puedes elegir este formato: el video horizontal se
+muestra completo, centrado sobre fondo negro vertical (1080x1920), con un texto
+grande en blanco arriba y otro abajo. Si dejas vacío el "Texto superior", se
+usa la primera frase hablada de cada clip. Si activas los subtítulos, aparecen
+en amarillo justo debajo del video.
