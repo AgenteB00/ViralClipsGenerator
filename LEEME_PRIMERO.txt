@@ -15,3 +15,23 @@ usar la aplicación. Python se utiliza solo durante la compilación remota.
 La primera vez que analices un video, Whisper descargará su modelo de voz.
 La puntuación de interés es heurística, no garantiza viralidad. Usa solo videos
 que tengas derecho a descargar y reutilizar. La compilación requiere prueba real.
+
+NUEVO: ANIMACIONES MOTIVACIONALES (estilo figura + texto neón)
+En la ventana principal, sección "Animación motivacional":
+- "Crear video de ejemplo": genera un video vertical 1080x1920 (~33 s) con
+  fondo oscuro, foco de luz, figura animada, texto cinético blanco/rojo,
+  anillos de progreso, cuadrícula de personas, música y efectos propios.
+- "Guardar guion de ejemplo...": guarda un archivo .json que puedes editar
+  (textos, duraciones, colores) y luego usar con "Crear desde guion (.json)".
+- "Narración automática": usa la voz de Windows (System.Speech) para leer el
+  campo "say" de cada escena; la duración de cada escena se ajusta a la voz.
+Los videos se guardan en la carpeta ViralClips de tu usuario.
+
+Marcado del texto en el guion: *texto* = color de acento con brillo,
+~texto~ = tachado animado, \n = salto de línea.
+Elementos disponibles: text, figure (stand/walk/point/reach/slump/cheer,
+"to" para caminar, "orb" para la esfera de energía), ring (con contador
+count_from/count_to), grid (personas que se encienden o apagan), prop
+(desk, door, sofa, calendar, finish, phone) y orb.
+Opciones por escena: dur, mood ("dark"/"red"), spotlight, spot_x, zoom, say.
+También desde consola: python motion_short.py guion.json -o video.mp4 [--voz]

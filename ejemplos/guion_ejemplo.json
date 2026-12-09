@@ -1,0 +1,293 @@
+{
+  "title": "El 1% que nadie ve",
+  "fps": 30,
+  "accent": "#ff2d55",
+  "voice": false,
+  "scenes": [
+    {
+      "dur": 4.2,
+      "zoom": 0.02,
+      "say": "Lo difícil no es saber qué hacer. Lo difícil es hacerlo hoy.",
+      "elements": [
+        {
+          "type": "text",
+          "style": "type",
+          "align": "left",
+          "x": 90,
+          "y": 300,
+          "size": 104,
+          "width": 900,
+          "stagger": 0.17,
+          "text": "Lo difícil no es saber qué hacer.\nLo difícil es *hacerlo hoy.*"
+        }
+      ]
+    },
+    {
+      "dur": 3.8,
+      "spotlight": true,
+      "say": "Mañana empiezo. Dices. Otra vez.",
+      "elements": [
+        {
+          "type": "prop",
+          "kind": "desk",
+          "x": 760,
+          "at": 0.2,
+          "open_at": 2.4
+        },
+        {
+          "type": "figure",
+          "x": 200,
+          "to": 560,
+          "walk_dur": 2.0,
+          "end_pose": "reach"
+        },
+        {
+          "type": "text",
+          "y": 240,
+          "size": 120,
+          "text": "~MAÑANA.~",
+          "strike_delay": 1.0
+        },
+        {
+          "type": "text",
+          "y": 380,
+          "size": 150,
+          "at": 1.6,
+          "text": "*HOY.*"
+        }
+      ]
+    },
+    {
+      "dur": 3.8,
+      "spotlight": true,
+      "spot_x": 460,
+      "say": "Esperas a tener ganas. Pero las ganas llegan después de empezar.",
+      "elements": [
+        {
+          "type": "prop",
+          "kind": "phone",
+          "x": 720,
+          "y": 1180,
+          "at": 0.3
+        },
+        {
+          "type": "figure",
+          "x": 430,
+          "pose": "slump"
+        },
+        {
+          "type": "text",
+          "y": 240,
+          "size": 92,
+          "text": "Esperas *ganas.*"
+        },
+        {
+          "type": "text",
+          "y": 360,
+          "size": 52,
+          "at": 1.4,
+          "stagger": 0.08,
+          "glow": 0.15,
+          "text": "pero llegan después de empezar..."
+        }
+      ]
+    },
+    {
+      "dur": 4.8,
+      "mood": "red",
+      "say": "Mejorar un uno por ciento cada día, durante un año, es casi treinta y ocho veces mejor.",
+      "elements": [
+        {
+          "type": "text",
+          "y": 220,
+          "size": 70,
+          "stagger": 0.08,
+          "text": "1% MEJOR CADA DÍA"
+        },
+        {
+          "type": "text",
+          "y": 320,
+          "size": 70,
+          "at": 0.6,
+          "stagger": 0.08,
+          "text": "DURANTE *UN AÑO*"
+        },
+        {
+          "type": "ring",
+          "cx": 680,
+          "cy": 1120,
+          "r": 240,
+          "at": 0.3,
+          "dur": 3.5,
+          "to": 1.0,
+          "count_from": 1.0,
+          "count_to": 37.78,
+          "decimals": 2,
+          "suffix": "x",
+          "count_at": 0.6,
+          "count_dur": 3.2
+        },
+        {
+          "type": "figure",
+          "x": 270,
+          "pose": "point",
+          "at": 0.0
+        }
+      ]
+    },
+    {
+      "dur": 4.2,
+      "mood": "red",
+      "say": "Y un uno por ciento peor... te deja casi en cero.",
+      "elements": [
+        {
+          "type": "text",
+          "y": 220,
+          "size": 70,
+          "stagger": 0.08,
+          "text": "1% PEOR CADA DÍA"
+        },
+        {
+          "type": "ring",
+          "cx": 680,
+          "cy": 1120,
+          "r": 240,
+          "from": 1.0,
+          "to": 0.03,
+          "dur": 3.2,
+          "count_from": 1.0,
+          "count_to": 0.03,
+          "decimals": 2,
+          "suffix": "x",
+          "count_at": 0.3,
+          "count_dur": 3.0,
+          "dots": 3
+        },
+        {
+          "type": "figure",
+          "x": 270,
+          "pose": "stand",
+          "end_pose": "slump",
+          "pose_at": 2.2,
+          "fade_in": false
+        },
+        {
+          "type": "text",
+          "y": 340,
+          "size": 56,
+          "at": 2.6,
+          "stagger": 0.06,
+          "glow": 0.15,
+          "text": "(1,01³⁶⁵ ≈ 37,8 · 0,99³⁶⁵ ≈ 0,03)"
+        }
+      ]
+    },
+    {
+      "dur": 4.4,
+      "say": "Nadie aplaude los días pequeños. Pero son los que suman.",
+      "elements": [
+        {
+          "type": "text",
+          "y": 230,
+          "size": 92,
+          "text": "NADIE VE LOS"
+        },
+        {
+          "type": "text",
+          "y": 330,
+          "size": 84,
+          "at": 0.4,
+          "text": "*DÍAS PEQUEÑOS.*"
+        },
+        {
+          "type": "grid",
+          "rows": 4,
+          "cols": 6,
+          "x": 140,
+          "y": 640,
+          "w": 800,
+          "h": 760,
+          "at": 0.3,
+          "fraction": 0.6,
+          "mark_at": 1.6,
+          "mode": "light",
+          "scale": 0.36
+        }
+      ]
+    },
+    {
+      "dur": 4.6,
+      "spotlight": true,
+      "say": "No necesitas un gran salto. Solo un paso. Hoy.",
+      "elements": [
+        {
+          "type": "text",
+          "y": 230,
+          "size": 56,
+          "stagger": 0.08,
+          "text": "NO NECESITAS UN GRAN SALTO..."
+        },
+        {
+          "type": "text",
+          "y": 340,
+          "size": 100,
+          "at": 1.4,
+          "text": "SOLO *UN PASO.*"
+        },
+        {
+          "type": "prop",
+          "kind": "finish",
+          "x": 860,
+          "at": 0.4
+        },
+        {
+          "type": "figure",
+          "x": 330,
+          "to": 520,
+          "walk_dur": 1.4,
+          "at": 0.8,
+          "end_pose": "point",
+          "orb": true,
+          "orb_at": 1.5
+        }
+      ]
+    },
+    {
+      "dur": 3.4,
+      "mood": "red",
+      "zoom": 0.05,
+      "say": "Empieza con dos minutos.",
+      "elements": [
+        {
+          "type": "text",
+          "y": 760,
+          "size": 96,
+          "text": "Empieza con"
+        },
+        {
+          "type": "text",
+          "y": 880,
+          "size": 112,
+          "at": 0.4,
+          "text": "*2 MINUTOS.*"
+        },
+        {
+          "type": "text",
+          "y": 1080,
+          "size": 46,
+          "at": 1.4,
+          "stagger": 0.06,
+          "glow": 0.1,
+          "text": "Guárdalo para cuando lo necesites."
+        },
+        {
+          "type": "orb",
+          "x": 540,
+          "y": 1340,
+          "r": 22,
+          "at": 1.0
+        }
+      ]
+    }
+  ]
+}

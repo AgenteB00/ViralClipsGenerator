@@ -84,7 +84,7 @@ def render(ffmpeg,video,c,segs,n,out,burn):
 
 class App:
  def __init__(self,root):
-    self.root=root; root.title(APP); root.geometry("740x570"); root.minsize(650,520)
+    self.root=root; root.title(APP); root.geometry("760x700"); root.minsize(650,640)
     self.url=tk.StringVar(); self.file=tk.StringVar(); self.length=tk.IntVar(value=35)
     self.count=tk.IntVar(value=5); self.burn=tk.BooleanVar(value=False)
     frame=ttk.Frame(root,padding=18); frame.pack(fill="both",expand=True)
@@ -104,12 +104,45 @@ class App:
     ttk.Combobox(row,textvariable=self.count,values=[3,5,8,10],width=6,state="readonly").pack(side="left",padx=6)
     ttk.Checkbutton(opts,text="Incrustar subtítulos (opcional)",variable=self.burn).pack(anchor="w",pady=6)
     self.btn=ttk.Button(frame,text="ANALIZAR Y GENERAR CLIPS",command=self.start); self.btn.pack(fill="x",pady=10,ipady=7)
+    anim=ttk.LabelFrame(frame,text="Animación motivacional (figura + texto neón, 1080x1920)",padding=10); anim.pack(fill="x",pady=5)
+    self.voice=tk.BooleanVar(value=True)
+    row=ttk.Frame(anim); row.pack(fill="x")
+    self.abtn1=ttk.Button(row,text="Crear video de ejemplo",command=lambda:self.start_anim(None)); self.abtn1.pack(side="left")
+    self.abtn2=ttk.Button(row,text="Crear desde guion (.json)...",command=self.pick_script); self.abtn2.pack(side="left",padx=6)
+    ttk.Button(row,text="Guardar guion de ejemplo...",command=self.save_example).pack(side="left")
+    ttk.Checkbutton(anim,text="Narración automática con la voz de Windows",variable=self.voice).pack(anchor="w",pady=(6,0))
     self.status=tk.StringVar(value="Listo."); ttk.Label(frame,textvariable=self.status,wraplength=680).pack(anchor="w")
     self.logbox=tk.Text(frame,height=10,state="disabled",wrap="word"); self.logbox.pack(fill="both",expand=True,pady=6)
     ttk.Label(frame,text="Utiliza únicamente videos propios o con permiso de reutilización.",foreground="#9a5b00").pack(anchor="w")
  def browse(self):
     p=filedialog.askopenfilename(filetypes=[("Videos","*.mp4 *.mov *.mkv *.webm *.avi"),("Todos","*.*")])
     if p:self.file.set(p)
+ def pick_script(self):
+    p=filedialog.askopenfilename(filetypes=[("Guion JSON","*.json")])
+    if p: self.start_anim(p)
+ def save_example(self):
+    import motion_short
+    p=filedialog.asksaveasfilename(defaultextension=".json",initialfile="guion_ejemplo.json",filetypes=[("Guion JSON","*.json")])
+    if p:
+        with open(p,"w",encoding="utf-8") as f: json.dump(motion_short.EXAMPLE,f,ensure_ascii=False,indent=2)
+        self.log("Guion de ejemplo guardado: "+p+" (edítalo y usa 'Crear desde guion').")
+ def start_anim(self,script):
+    for b in (self.btn,self.abtn1,self.abtn2): b.configure(state="disabled")
+    threading.Thread(target=self.work_anim,args=(script,),daemon=True).start()
+ def work_anim(self,script):
+    try:
+        import motion_short
+        os.makedirs(OUT,exist_ok=True); n=1
+        while os.path.exists(os.path.join(OUT,f"animacion_{n:02}.mp4")): n+=1
+        out=os.path.join(OUT,f"animacion_{n:02}.mp4")
+        motion_short.build(script or motion_short.EXAMPLE,out,log=self.log,voice=self.voice.get(),
+                           progress=lambda m:self.root.after(0,self.status.set,m))
+        self.log("Terminado: "+out)
+        self.root.after(0,lambda:messagebox.showinfo(APP,"Animación creada:\n"+out))
+    except Exception as e:
+        self.log("ERROR: "+str(e)); self.root.after(0,lambda:messagebox.showerror(APP,str(e)))
+    finally:
+        self.root.after(0,lambda:[b.configure(state="normal") for b in (self.btn,self.abtn1,self.abtn2)])
  def log(self,msg): self.root.after(0,self._log,msg)
  def _log(self,msg):
     self.status.set(msg); self.logbox.configure(state="normal"); self.logbox.insert("end",msg+"\n"); self.logbox.see("end"); self.logbox.configure(state="disabled")
